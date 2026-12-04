@@ -100,27 +100,43 @@ for it, runs all 71 tests and opens the report.
 | Merchant page | `http://localhost:3000/` |
 | Reviewer page | `http://localhost:3000/admin.html` |
 
-## 🗂️ Where the tests live
-
-Everything sits under `apps/kyb_merchant/cypress`, split into `api` and `web`:
+## 🗂️ Project structure
 
 ```
-apps/kyb_merchant/cypress
-├── api
-│   ├── features/            the test cases, in Gherkin
-│   ├── step_definitions/    each Gherkin step, in TypeScript
-│   └── clients/             the API calls, grouped in one client
-├── web
-│   ├── features/            the test cases, in Gherkin
-│   ├── step_definitions/    each Gherkin step, in TypeScript
-│   └── pages/               one page object per page: selectors and actions
-├── fixtures/images/         the files uploaded during the document tests
-└── support/                 runs before every test: Allure, API or Web label
+kyb-merchant-test-automation/
+├── apps/
+│   └── kyb_merchant/
+│       ├── cypress/
+│       │   ├── api/
+│       │   │   ├── clients/          # API client (every request to the service)
+│       │   │   ├── features/         # Cucumber .feature files (API scenarios)
+│       │   │   └── step_definitions/ # Cucumber step implementations
+│       │   ├── web/
+│       │   │   ├── features/         # Cucumber .feature files (web scenarios)
+│       │   │   ├── pages/            # Page Object Models (selectors + actions)
+│       │   │   └── step_definitions/ # Cucumber step implementations
+│       │   ├── fixtures/images/      # Files uploaded by the document tests
+│       │   ├── support/
+│       │   │   └── e2e.ts            # Global hooks (Allure, API/Web label)
+│       │   └── reports/              # Allure results and report (auto-generated)
+│       ├── .cypress-cucumber-preprocessorrc.json # Where step definitions live
+│       └── cypress.config.ts         # Cypress configuration
+├── docs/
+│   ├── bug-reports.md                # 13 defects with steps and evidence
+│   └── test-strategy.md              # Scope, priorities, risks, automated vs manual
+├── scripts/
+│   └── trim-allure-report.mjs        # Hides unused tabs in the Allure report
+├── .env.example                      # Sample environment variables
+├── .gherkin-lintrc                   # gherkin-lint configuration
+├── .prettierrc                       # Prettier configuration
+├── eslint.config.cjs                 # ESLint configuration
+├── tsconfig.json                     # TypeScript configuration
+└── package.json                      # Scripts and dependencies
 ```
 
 Start from a `.feature` file to read what is tested, for example
 [web/features/registration/registration.feature](apps/kyb_merchant/cypress/web/features/registration/registration.feature).
-Each line there has a matching function in the `step_definitions` folder next to it, and that
+Every line there has a matching function in the `step_definitions` folder beside it, and that
 function calls a page object or the API client.
 
 ## 🚀 Running the tests
