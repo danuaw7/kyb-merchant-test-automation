@@ -108,7 +108,7 @@ kyb-merchant-test-automation/
 │   └── kyb_merchant/
 │       ├── cypress/
 │       │   ├── api/
-│       │   │   ├── clients/          # API client (every request to the service)
+│       │   │   ├── clients/          # All requests to the service
 │       │   │   ├── features/         # Cucumber .feature files (API scenarios)
 │       │   │   └── step_definitions/ # Cucumber step implementations
 │       │   ├── web/
@@ -118,7 +118,7 @@ kyb-merchant-test-automation/
 │       │   ├── fixtures/images/      # Files uploaded by the document tests
 │       │   ├── support/
 │       │   │   └── e2e.ts            # Global hooks (Allure, API/Web label)
-│       │   └── reports/              # Allure results and report (auto-generated)
+│       │   └── reports/              # Allure output (auto-generated)
 │       ├── .cypress-cucumber-preprocessorrc.json # Where step definitions live
 │       └── cypress.config.ts         # Cypress configuration
 ├── docs/
