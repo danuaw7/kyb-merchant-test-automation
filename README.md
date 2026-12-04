@@ -123,7 +123,7 @@ kyb-merchant-test-automation/
 │       └── cypress.config.ts         # Cypress configuration
 ├── docs/
 │   ├── bug-reports.md                # 13 defects with steps and evidence
-│   └── test-strategy.md              # Scope, priorities, risks, automated vs manual
+│   └── test-strategy.md              # Scope, priorities and risks
 ├── scripts/
 │   └── trim-allure-report.mjs        # Hides unused tabs in the Allure report
 ├── .env.example                      # Sample environment variables
