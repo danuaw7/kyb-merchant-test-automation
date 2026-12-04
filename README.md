@@ -100,6 +100,29 @@ for it, runs all 71 tests and opens the report.
 | Merchant page | `http://localhost:3000/` |
 | Reviewer page | `http://localhost:3000/admin.html` |
 
+## 🗂️ Where the tests live
+
+Everything sits under `apps/kyb_merchant/cypress`, split into `api` and `web`:
+
+```
+apps/kyb_merchant/cypress
+├── api
+│   ├── features/            the test cases, in Gherkin
+│   ├── step_definitions/    each Gherkin step, in TypeScript
+│   └── clients/             the API calls, grouped in one client
+├── web
+│   ├── features/            the test cases, in Gherkin
+│   ├── step_definitions/    each Gherkin step, in TypeScript
+│   └── pages/               one page object per page: selectors and actions
+├── fixtures/images/         the files uploaded during the document tests
+└── support/                 runs before every test: Allure, API or Web label
+```
+
+Start from a `.feature` file to read what is tested, for example
+[web/features/registration/registration.feature](apps/kyb_merchant/cypress/web/features/registration/registration.feature).
+Each line there has a matching function in the `step_definitions` folder next to it, and that
+function calls a page object or the API client.
+
 ## 🚀 Running the tests
 
 Run these from the repo root:
