@@ -1,0 +1,40 @@
+{
+  "name": "kyb-merchant-test-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API and web test automation for the Merchant KYB service",
+  "type": "commonjs",
+  "scripts": {
+    "env:up": "docker run -d --rm --name kyb -p 3000:3000 jasonoesinn/kyb-qa-mock:1.0",
+    "env:down": "docker stop kyb",
+    "env:reset": "npm run env:down || true && npm run env:up",
+    "env:wait": "for i in $(seq 1 60); do curl -sf http://localhost:3000/ > /dev/null && exit 0; sleep 0.5; done; echo 'service under test did not come up'; exit 1",
+    "test": "npm run env:reset && npm run env:wait && (cd apps/kyb_merchant && rm -rf cypress/reports/allure-results && cypress run --env tags=\"not @known_bug\" ${npm_config_headed:+--headed} $FLAGS); code=$?; npm run allure:report && npm run allure:open; exit $code",
+    "test:tag": "cd apps/kyb_merchant && rm -rf cypress/reports/allure-results && cypress run --env tags=\"$TAGS\" ${npm_config_headed:+--headed} $FLAGS",
+    "test:open": "cd apps/kyb_merchant && cypress open",
+    "allure:report": "allure generate apps/kyb_merchant/cypress/reports/allure-results --clean -o apps/kyb_merchant/cypress/reports/allure-report && node scripts/trim-allure-report.mjs",
+    "allure:open": "allure open apps/kyb_merchant/cypress/reports/allure-report",
+    "lint:gherkin": "gherkin-lint \"apps/kyb_merchant/cypress/**/*.feature\"",
+    "lint:ts": "eslint \"apps/kyb_merchant/cypress/**/*.ts\"",
+    "lint": "npm run lint:gherkin && npm run lint:ts",
+    "lint:fix": "eslint \"apps/kyb_merchant/cypress/**/*.ts\" --fix",
+    "format": "prettier --write \"apps/kyb_merchant/cypress/**/*.{ts,json}\"",
+    "format:check": "prettier --check \"apps/kyb_merchant/cypress/**/*.{ts,json}\""
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^23.2.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.6",
+    "@shelex/cypress-allure-plugin": "^2.41.2",
+    "@types/chai": "^5.2.2",
+    "@typescript-eslint/eslint-plugin": "^8.46.0",
+    "@typescript-eslint/parser": "^8.46.0",
+    "allure-commandline": "^2.34.1",
+    "chai": "^5.2.0",
+    "cypress": "^15.4.0",
+    "dotenv": "^17.2.3",
+    "eslint": "^9.37.0",
+    "gherkin-lint": "^4.2.4",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3"
+  }
+}

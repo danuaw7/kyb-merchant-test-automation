@@ -1,0 +1,8 @@
+node_modules/
+.env
+npm-install.log
+apps/**/cypress/reports/
+apps/**/cypress/screenshots/
+apps/**/cypress/videos/
+apps/**/cypress/downloads/
+.DS_Store

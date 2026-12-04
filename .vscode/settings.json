@@ -1,0 +1,24 @@
+{
+  "cucumber.features": [
+    "apps/kyb_merchant/cypress/api/features/**/*.feature",
+    "apps/kyb_merchant/cypress/web/features/**/*.feature"
+  ],
+  "cucumber.glue": [
+    "apps/kyb_merchant/cypress/api/step_definitions/**/*.ts",
+    "apps/kyb_merchant/cypress/web/step_definitions/**/*.ts"
+  ],
+
+  "cucumberautocomplete.steps": [
+    "apps/kyb_merchant/cypress/api/step_definitions/**/*.ts",
+    "apps/kyb_merchant/cypress/web/step_definitions/**/*.ts"
+  ],
+  "cucumberautocomplete.syncfeatures": "apps/kyb_merchant/cypress/**/features/**/*.feature",
+  "cucumberautocomplete.strictGherkinCompletion": false,
+  "cucumberautocomplete.smartSnippets": true,
+  "cucumberautocomplete.stepsInvariants": true,
+  "cucumberautocomplete.onTypeFormat": true,
+
+  "files.associations": {
+    "*.feature": "feature"
+  }
+}

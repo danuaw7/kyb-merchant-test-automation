@@ -1,0 +1,8 @@
+{
+  "stepDefinitions": [
+    "cypress/api/step_definitions/**/*.{ts,js}",
+    "cypress/web/step_definitions/**/*.{ts,js}"
+  ],
+  "filterSpecs": true,
+  "omitFiltered": true
+}
