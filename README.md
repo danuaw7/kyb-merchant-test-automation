@@ -4,7 +4,7 @@ This project uses [Cypress](https://www.cypress.io/) with Cucumber for both API 
 written in TypeScript, with Allure for reports.
 
 **Author:** Danu Angga Wijaya ([danuaw7](https://github.com/danuaw7))  
-**Repository:** _(link here once the repo is pushed)_
+**Repository:** https://github.com/danuaw7/kyb-merchant-test-automation
 
 > **Jump to the three things you are probably looking for**
 >
